@@ -1,0 +1,404 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply antialiased;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+  body.dark {
+    @apply bg-ink-950 text-slate-100;
+  }
+  body.light {
+    @apply bg-slate-50 text-slate-900;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600/60 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-500;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-lg;
+  }
+  .glass-panel-dark {
+    @apply backdrop-blur-xl bg-ink-800/40 border border-ink-600/30 rounded-2xl shadow-xl;
+  }
+  .glass-panel-light {
+    @apply backdrop-blur-xl bg-white/70 border border-slate-200/60 rounded-2xl shadow-lg;
+  }
+  .panel {
+    @apply bg-ink-800/70 border border-ink-600/60 rounded-xl p-4 shadow-md transition-all duration-300;
+  }
+  .panel-light {
+    @apply bg-white/80 border border-slate-200/60 rounded-xl p-4 shadow-sm transition-all duration-300;
+  }
+  .panel-tight {
+    @apply bg-ink-800/70 border border-ink-600/60 rounded-lg p-3;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .kbd {
+    @apply font-mono text-xs bg-ink-700 px-1.5 py-0.5 rounded;
+  }
+  .stat-num {
+    @apply text-2xl font-semibold;
+  }
+  .stat-label {
+    @apply text-xs uppercase tracking-wider text-slate-400;
+  }
+  .premium-gradient {
+    @apply bg-gradient-to-br from-accent-400 via-accent-500 to-emerald-400;
+  }
+  .premium-gradient-text {
+    @apply bg-gradient-to-r from-accent-400 via-accent-500 to-emerald-400 bg-clip-text text-transparent;
+  }
+  .premium-glow {
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.15), 0 0 60px rgba(56, 189, 248, 0.05);
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-400 to-emerald-400 bg-clip-text text-transparent;
+  }
+  .nav-link {
+    @apply px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 relative;
+  }
+  .nav-link-active {
+    @apply bg-accent-500/15 text-accent-400;
+  }
+  .nav-link-inactive {
+    @apply text-slate-400 hover:text-slate-200 hover:bg-white/5;
+  }
+  .card-hover {
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-lg;
+  }
+  .skeleton {
+    @apply animate-pulse rounded bg-ink-700/60;
+  }
+}
+
+@layer utilities {
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 8s ease infinite;
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+  .animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out forwards;
+  }
+  .animate-pulse-slow {
+    animation: pulse 3s ease-in-out infinite;
+  }
+  .animate-ping-slow {
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+.leaflet-container {
+  background: #05070d !important;
+}
+.leaflet-tile {
+  filter: brightness(0.6) invert(1) contrast(1.1) hue-rotate(190deg) saturate(0.4) brightness(0.85);
+}
+.light .leaflet-tile {
+  filter: none;
+}
+.leaflet-control-attribution {
+  background: rgba(10, 14, 26, 0.7) !important;
+  color: #94a3b8 !important;
+}
+.leaflet-control-attribution a {
+  color: #7dd3fc !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0f1424 !important;
+  color: #e2e8f0 !important;
+}
+.leaflet-popup-content {
+  margin: 12px !important;
+}
+
+.pulsing-marker {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ef4444;
+  cursor: pointer;
+  animation: pulse-marker 2s ease-in-out infinite;
+}
+
+.pulsing-marker::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.4);
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+@keyframes pulse-marker {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.pipeline-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  animation: particle-flow 3s ease-in-out infinite;
+}
+
+@keyframes particle-flow {
+  0% { transform: translateX(0) translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(calc(100% - 6px)) translateY(0); opacity: 0; }
+}
+
+/* =========================================================
+   LIGHT MODE OVERRIDES
+   All selectors are scoped to body.light so dark mode is
+   completely unaffected.
+   ========================================================= */
+
+/* ── Layout / Structure ── */
+body.light header {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-bottom-color: rgba(203, 213, 225, 0.7) !important;
+  backdrop-filter: blur(20px);
+}
+
+/* ── Panel / Card surfaces ── */
+body.light .panel,
+body.light .panel-tight {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(203, 213, 225, 0.7) !important;
+  color: #0f172a !important;
+}
+
+body.light .glass-panel-dark,
+body.light .glass-panel {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-color: rgba(203, 213, 225, 0.6) !important;
+  color: #0f172a !important;
+}
+
+body.light .glass-panel-light {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(203, 213, 225, 0.6) !important;
+}
+
+/* ── Text colours ── */
+body.light .text-slate-100,
+body.light .text-slate-200 {
+  color: #1e293b !important;
+}
+
+body.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+body.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+body.light .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* ── Buttons / interactive elements ── */
+body.light .bg-ink-700\/50,
+body.light .bg-ink-800,
+body.light .bg-ink-700 {
+  background-color: rgba(241, 245, 249, 0.9) !important;
+}
+
+body.light .border-ink-600,
+body.light .border-ink-600\/30,
+body.light .border-ink-600\/60 {
+  border-color: rgba(203, 213, 225, 0.7) !important;
+}
+
+body.light .hover\:bg-ink-700\/40:hover,
+body.light .hover\:bg-ink-700:hover,
+body.light .hover\:bg-ink-600\/50:hover {
+  background-color: rgba(226, 232, 240, 0.8) !important;
+}
+
+/* ── Nav links ── */
+body.light .nav-link-inactive {
+  @apply text-slate-600 hover:text-slate-900 hover:bg-slate-100/70;
+}
+
+body.light .nav-link-active {
+  @apply bg-accent-500/10 text-accent-600;
+}
+
+/* ── Skeleton loading ── */
+body.light .skeleton {
+  @apply bg-slate-200/70;
+}
+
+body.light .h-4.rounded.bg-ink-700\/60 {
+  background-color: rgba(203, 213, 225, 0.6) !important;
+}
+
+/* ── AQI bar track ── */
+body.light .w-full.h-1\.5.rounded.bg-ink-700,
+body.light .h-2.bg-ink-700 {
+  background-color: #e2e8f0 !important;
+}
+
+/* ── KBD ── */
+body.light .kbd {
+  @apply bg-slate-200 text-slate-700;
+}
+
+/* ── Stat label ── */
+body.light .stat-label {
+  color: #64748b !important;
+}
+
+/* ── City code pill buttons ── */
+body.light .bg-ink-800.border-ink-600 {
+  background-color: rgba(241, 245, 249, 0.95) !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+  color: #1e293b !important;
+}
+
+body.light .hover\:bg-ink-700:hover {
+  background-color: rgba(226, 232, 240, 0.9) !important;
+}
+
+/* ── Select / Input elements ── */
+body.light .bg-ink-900.border-ink-600,
+body.light .bg-ink-700\/50.border-ink-600\/60 {
+  background-color: rgba(248, 250, 252, 0.95) !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+  color: #1e293b !important;
+}
+
+/* ── Chip / Badge ── */
+body.light .chip {
+  color: #1e293b;
+}
+
+body.light .bg-slate-500\/15.text-slate-200 {
+  background-color: rgba(100, 116, 139, 0.15) !important;
+  color: #334155 !important;
+}
+
+/* ── Panel section header titles ── */
+body.light h3.text-sm.font-semibold.tracking-wide.text-slate-200 {
+  color: #1e293b !important;
+}
+
+body.light h1.text-3xl {
+  color: #0f172a;
+}
+
+body.light p.text-sm.text-slate-400 {
+  color: #475569 !important;
+}
+
+/* ── Recharts chart axes / grid ── */
+body.light .recharts-cartesian-grid-horizontal line,
+body.light .recharts-cartesian-grid-vertical line {
+  stroke: #e2e8f0 !important;
+}
+
+body.light .recharts-text {
+  fill: #475569 !important;
+}
+
+/* ── Leaflet map popup in light mode ── */
+body.light .leaflet-popup-content-wrapper,
+body.light .leaflet-popup-tip {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12) !important;
+}
+
+body.light .leaflet-control-attribution {
+  background: rgba(255,255,255,0.85) !important;
+  color: #64748b !important;
+}
+
+body.light .leaflet-container {
+  background: #f1f5f9 !important;
+}
+
+/* ── Real-time alert card ── */
+body.light .glass-panel-dark.border-l-4 {
+  background: rgba(255, 255, 255, 0.95) !important;
+}
+
+/* ── Scrollbar ── */
+body.light ::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.5);
+}
+
